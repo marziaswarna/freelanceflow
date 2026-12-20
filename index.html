@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BrieflyAI | Project Brief Generator</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080b14;
+    color: #f5f5f5;
+    min-height: 100vh;
+}
+
+header {
+    padding: 22px 7%;
+    border-bottom: 1px solid #252a3a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #a78bfa;
+}
+
+.logo span {
+    color: white;
+}
+
+.badge {
+    background: #211a3c;
+    color: #c4b5fd;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.container {
+    max-width: 850px;
+    margin: 45px auto;
+    padding: 20px;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.hero h1 span {
+    color: #a78bfa;
+}
+
+.hero p {
+    color: #9ca3af;
+    line-height: 1.6;
+}
+
+.card {
+    background: #111625;
+    border: 1px solid #252d42;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+.card h2 {
+    font-size: 19px;
+    margin-bottom: 20px;
+    color: #c4b5fd;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #d1d5db;
+    font-size: 14px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 18px;
+    background: #080d19;
+    border: 1px solid #30394f;
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #a78bfa;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+select option {
+    background: #111625;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.generate {
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+    background: linear-gradient(100deg, #7c3aed, #a78bfa);
+    color: white;
+}
+
+.generate:hover {
+    opacity: 0.88;
+}
+
+.output {
+    display: none;
+}
+
+.output h2 {
+    color: #a78bfa;
+    margin-bottom: 18px;
+}
+
+#briefOutput {
+    background: #080d19;
+    border: 1px solid #30394f;
+    padding: 22px;
+    border-radius: 10px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    color: #e5e7eb;
+    font-size: 14px;
+}
+
+.copy {
+    background: #16a34a;
+    color: white;
+    padding: 13px 22px;
+    margin-top: 16px;
+    width: 100%;
+    font-size: 14px;
+}
+
+.copy:hover {
+    background: #15803d;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    .container {
+        margin: 25px auto;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Briefly<span>AI.</span></div>
+    <div class="badge">VERSION 1.0</div>
+</header>
+
+<div class="container">
+
+    <section class="hero">
+        <h1>Create Professional <span>Project Briefs</span></h1>
+        <p>
+            Turn client information and project requirements
+            into clear, professional project briefs.
+        </p>
+    </section>
+
+    <form id="briefForm">
+
+        <div class="card">
+            <h2>01. Client Information</h2>
+
+            <label>Client / Company Name</label>
+            <input type="text" id="client" placeholder="Enter client or company name" required>
+
+            <label>Client Email</label>
+            <input type="email" id="email" placeholder="client@example.com">
+
+            <label>Industry / Business Type</label>
+            <input type="text" id="industry" placeholder="e.g. Fashion, Technology, Beauty">
+        </div>
+
+        <div class="card">
+            <h2>02. Project Requirements</h2>
+
+            <label>Project Title</label>
+            <input type="text" id="project" placeholder="e.g. Social Media Marketing Campaign" required>
+
+            <label>Project Type</label>
+            <select id="type">
+                <option>Social Media Management</option>
+                <option>Video Editing</option>
+                <option>Graphic Design</option>
+                <option>Content Creation</option>
+                <option>Copywriting</option>
+                <option>Website Development</option>
+                <option>Digital Marketing</option>
+                <option>Other</option>
+            </select>
+
+            <label>Project Requirements</label>
+            <textarea id="requirements" placeholder="Describe what the client needs..." required></textarea>
+
+            <label>Project Goals</label>
+            <textarea id="goals" placeholder="What results does the client want?"></textarea>
+
+            <label>Expected Deadline</label>
+            <input type="date" id="deadline">
+        </div>
+
+        <div class="card">
+            <h2>03. Target Audience</h2>
+
+            <label>Target Audience</label>
+            <input type="text" id="audience" placeholder="e.g. Young professionals, business owners">
+
+            <label>Target Location</label>
+            <input type="text" id="location" placeholder="e.g. USA, UK, Global">
+
+            <label>Audience Interests / Problems</label>
+            <textarea id="interests" placeholder="Describe audience interests, needs and problems..."></textarea>
+        </div>
+
+        <button type="submit" class="generate">
+            ✦ Generate Project Brief
+        </button>
+
+    </form>
+
+    <div class="card output" id="outputSection">
+
+        <h2>✦ Your Professional Project Brief</h2>
+
+        <div id="briefOutput"></div>
+
+        <button class="copy" id="copyButton">
+            Copy Brief
+        </button>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 BrieflyAI. Built for Freelancers and Creative Professionals.
+</footer>
+
+<script>
+
+const form = document.getElementById("briefForm");
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const get = id =>
+        document.getElementById(id).value.trim();
+
+    const client = get("client");
+    const email = get("email") || "Not provided";
+    const industry = get("industry") || "Not specified";
+    const project = get("project");
+    const type = get("type");
+    const requirements = get("requirements");
+    const goals = get("goals") || "To be confirmed with the client.";
+    const deadline = get("deadline") || "To be confirmed";
+    const audience = get("audience") || "Not specified";
+    const location = get("location") || "Not specified";
+    const interests = get("interests") || "To be determined.";
+
+    const brief = `
+PROJECT BRIEF
+Generated by BrieflyAI
+================================
+
+1. CLIENT INFORMATION
+
+Client Name: ${client}
+Email: ${email}
+Industry: ${industry}
+
+
+2. PROJECT OVERVIEW
+
+Project Title: ${project}
+Project Type: ${type}
+
+Project Summary:
+This project focuses on delivering ${type.toLowerCase()} services
+for ${client}.
+
+The objective is to understand the client's needs and
+develop a professional solution aligned with their business.
+
+
+3. PROJECT REQUIREMENTS
+
+${requirements}
+
+
+4. PROJECT GOALS
+
+${goals}
+
+
+5. TARGET AUDIENCE
+
+Primary Audience: ${audience}
+Target Location: ${location}
+
+Audience Interests and Challenges:
+${interests}
+
+
+6. PROJECT TIMELINE
+
+Expected Deadline: ${deadline}
+
+
+7. PROJECT SUCCESS CRITERIA
+
+The project should:
+- Meet the client's stated requirements.
+- Address the needs of the target audience.
+- Align with the defined project goals.
+- Maintain professional quality and consistency.
+
+
+8. NEXT STEPS
+
+- Review and confirm project requirements.
+- Finalize deliverables and project scope.
+- Agree on timeline and milestones.
+- Begin project execution.
+
+================================
+Prepared with BrieflyAI
+Your Ideas. Clearly Briefed.
+`;
+
+    document.getElementById("briefOutput").textContent = brief;
+
+    document.getElementById("outputSection").style.display = "block";
+
+    document.getElementById("outputSection").scrollIntoView({
+        behavior: "smooth"
+    });
+
+});
+
+document.getElementById("copyButton").addEventListener("click", async function() {
+
+    const brief = document.getElementById("briefOutput").textContent;
+
+    try {
+        await navigator.clipboard.writeText(brief);
+        this.textContent = "✓ Copied Successfully!";
+    } catch (error) {
+        const textArea = document.createElement("textarea");
+        textArea.value = brief;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand("copy");
+        textArea.remove();
+        this.textContent = "✓ Copied Successfully!";
+    }
+
+    setTimeout(() => {
+        this.textContent = "Copy Brief";
+    }, 2000);
+
+});
+
+</script>
+
+</body>
+</html>
